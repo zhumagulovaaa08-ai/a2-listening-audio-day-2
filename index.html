@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass - Listening Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            color: #fff;
+            background-color: #f97316;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        .main-title {
+            font-weight: 700;
+            font-size: 2rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+        .section {
+            margin-top: 2rem;
+        }
+        .section-title {
+            background-color: #0b1a30;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+        .task-number {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .question-item {
+            margin-bottom: 1rem;
+        }
+        .question-item input[type="text"] {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            outline: none;
+        }
+        .question-item input[type="text"]:focus {
+            border-color: #f97316;
+        }
+        .feedback {
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+        .correct {
+            color: #10b981;
+        }
+        .incorrect {
+            color: #ef4444;
+        }
+        .explanation {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-left: 0;
+            margin-top: 0.25rem;
+        }
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .action-button {
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            color: #fff;
+            border-radius: 0.75rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .check-button {
+            background-color: #f97316;
+        }
+        .check-button:hover {
+            background-color: #e56613;
+        }
+        .reset-button {
+            background-color: #4b5563;
+        }
+        .reset-button:hover {
+            background-color: #374151;
+        }
+        .transcript-button {
+            background-color: #0b1a30;
+        }
+        .transcript-button:hover {
+            background-color: #1a273b;
+        }
+        .audio-script {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f9fafb;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            display: none;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+        .choice-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .true-false-options {
+            display: flex;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">English with Mixlass</h1>
+            <p class="subtitle">LEARN.SHARE.CONNECT</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">LISTENING</h2>
+            <div class="mt-4">
+                <p class="text-xl font-bold">Audio 1.02 | Listen to the conversation.</p>
+            </div>
+        </div>
+        
+        <!-- Task 5A -->
+        <div class="section">
+            <div class="task-number">5A</div>
+            <p class="mt-2">Listen to the conversation. Choose the things the three people talk about.</p>
+            <div class="mt-4" id="task-a">
+                <div class="choice-item">
+                    <input type="checkbox" id="choice-a">
+                    <label for="choice-a">how they know each other</label>
+                </div>
+                <div class="choice-item">
+                    <input type="checkbox" id="choice-b">
+                    <label for="choice-b">their children</label>
+                </div>
+                <div class="choice-item">
+                    <input type="checkbox" id="choice-c">
+                    <label for="choice-c">countries/nationalities</label>
+                </div>
+                <div class="choice-item">
+                    <input type="checkbox" id="choice-d">
+                    <label for="choice-d">work</label>
+                </div>
+                <div class="choice-item">
+                    <input type="checkbox" id="choice-e">
+                    <label for="choice-e">food and drink</label>
+                </div>
+                <div id="feedback-a" class="feedback mt-2"></div>
+            </div>
+        </div>
+
+        <!-- Task 5B -->
+        <div class="section">
+            <div class="task-number">5B</div>
+            <p class="mt-2">Listen again. Are the statements True (T) or False (F)?</p>
+            <div class="mt-4" id="task-b">
+                <div class="question-item">
+                    <p>1. Ashley and Eliana don't know each other.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q1" value="T" id="q1-t"><label for="q1-t">T</label>
+                        <input type="radio" name="q1" value="F" id="q1-f"><label for="q1-f">F</label>
+                    </div>
+                    <div id="feedback-b-1" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>2. Scott and Eliana work together.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q2" value="T" id="q2-t"><label for="q2-t">T</label>
+                        <input type="radio" name="q2" value="F" id="q2-f"><label for="q2-f">F</label>
+                    </div>
+                    <div id="feedback-b-2" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>3. Scott and Ashley work together.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q3" value="T" id="q3-t"><label for="q3-t">T</label>
+                        <input type="radio" name="q3" value="F" id="q3-f"><label for="q3-f">F</label>
+                    </div>
+                    <div id="feedback-b-3" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>4. Eliana is from the USA.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q4" value="T" id="q4-t"><label for="q4-t">T</label>
+                        <input type="radio" name="q4" value="F" id="q4-f"><label for="q4-f">F</label>
+                    </div>
+                    <div id="feedback-b-4" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>5. Eliana is here for a meeting.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q5" value="T" id="q5-t"><label for="q5-t">T</label>
+                        <input type="radio" name="q5" value="F" id="q5-f"><label for="q5-f">F</label>
+                    </div>
+                    <div id="feedback-b-5" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    <p>6. Ashley is a nurse.</p>
+                    <div class="true-false-options">
+                        <input type="radio" name="q6" value="T" id="q6-t"><label for="q6-t">T</label>
+                        <input type="radio" name="q6" value="F" id="q6-f"><label for="q6-f">F</label>
+                    </div>
+                    <div id="feedback-b-6" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 5C -->
+        <div class="section">
+            <div class="task-number">5C</div>
+            <p class="mt-2">Listen again. Complete the sentences.</p>
+            <div class="mt-4" id="task-c">
+                <div class="question-item">
+                    1. How <input type="text" id="q7" class="w-20 inline-block"> things?
+                    <div id="feedback-c-1" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    2. Not <input type="text" id="q8" class="w-20 inline-block"> bad.
+                    <div id="feedback-c-2" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    3. Eliana, <input type="text" id="q9" class="w-20 inline-block"> is Ashley.
+                    <div id="feedback-c-3" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    4. Nice to <input type="text" id="q10" class="w-20 inline-block"> you.
+                    <div id="feedback-c-4" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    5. How do you <input type="text" id="q11" class="w-20 inline-block"> each other?
+                    <div id="feedback-c-5" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    6. Are you <input type="text" id="q12" class="w-20 inline-block"> the USA?
+                    <div id="feedback-c-6" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    7. <input type="text" id="q13" class="w-20 inline-block"> you live here?
+                    <div id="feedback-c-7" class="feedback"></div>
+                </div>
+                <div class="question-item">
+                    8. What do you <input type="text" id="q14" class="w-20 inline-block"> , Ashley?
+                    <div id="feedback-c-8" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button id="checkButton" class="action-button check-button">Проверить</button>
+            <button id="resetButton" class="action-button reset-button">Сбросить</button>
+            <button id="transcriptButton" class="action-button transcript-button">Скрипт аудио</button>
+        </div>
+
+        <div id="audioScript" class="audio-script">
+            <p class="font-bold text-lg">Audio 1.02</p>
+            <br>
+            <p>Ashley: Hi Scott. How are things?</p>
+            <p>Scott: Good, thanks. How are you?</p>
+            <p>Ashley: Not too bad. And you?</p>
+            <p>Scott: Fine, thanks. Do you know Eliana?</p>
+            <p>Ashley: No, I don't.</p>
+            <p>Scott: OK, well Ashley, this is Eliana. Eliana, this is Ashley.</p>
+            <p>Eliana: Nice to meet you, Ashley.</p>
+            <p>Ashley: Nice to meet you, too. How do you know Scott?</p>
+            <p>Eliana: We work together.</p>
+            <p>Ashley: Oh, really?</p>
+            <p>Eliana: And you? How do you know each other?</p>
+            <p>Ashley: Oh, we're old friends.</p>
+            <p>Eliana: Great!</p>
+            <p>Ashley: Where are you from, Eliana? Are you from the USA?</p>
+            <p>Eliana: No, I'm not. I'm from Canada.</p>
+            <p>Ashley: Oh, sorry.</p>
+            <p>Eliana: That's OK.</p>
+            <p>Ashley: Do you live here?</p>
+            <p>Eliana: No, I don't. I'm here for a meeting with my manager. What do you do, Ashley?</p>
+            <p>Ashley: I'm a nurse.</p>
+            <p>Eliana: That's nice.</p>
+            <p>Ashley: Yes, it is. I like my job.</p>
+            <p>Scott: Good to see you, Ashley. Sorry, but we need to go and meet my sister now.</p>
+            <p>Ashley: No problem. Nice to meet you, Eliana. Enjoy your time here!</p>
+            <p>Eliana: Thank you!</p>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Answers for Task 5A
+            const answers5A = ['choice-a', 'choice-c', 'choice-d'];
+
+            // Answers for Task 5B
+            const answers5B = {
+                'q1': 'T',
+                'q2': 'T',
+                'q3': 'F',
+                'q4': 'F',
+                'q5': 'T',
+                'q6': 'T'
+            };
+
+            // Answers for Task 5C
+            const answers5C = {
+                'q7': "are",
+                'q8': "too",
+                'q9': "this",
+                'q10': "meet",
+                'q11': "know",
+                'q12': "from",
+                'q13': "Do",
+                'q14': "do"
+            };
+
+            // Explanations for all tasks
+            const explanations = {
+                // Task 5A
+                'task-a': "В диалоге Эшли и Элиана обсуждают, как они познакомились ('how they know each other'), свое место жительства и гражданство ('countries/nationalities') и свою работу ('work').",
+
+                // Task 5B
+                'q1': "Элиана и Эшли знакомятся в начале разговора, поэтому утверждение, что они не знают друг друга, верно.",
+                'q2': "Элиана говорит: 'We work together.'",
+                'q3': "Эшли и Скотт — 'old friends', а не коллеги.",
+                'q4': "Элиана говорит, что она из Канады: 'I'm from Canada'.",
+                'q5': "Элиана говорит: 'I'm here for a meeting with my manager.'",
+                'q6': "Эшли говорит: 'I'm a nurse.'",
+
+                // Task 5C
+                'q7': "Правильный вопрос: 'How are things?'",
+                'q8': "Правильный ответ: 'Not too bad.'",
+                'q9': "Скотт знакомит Элиану с Эшли: 'Eliana, this is Ashley.'",
+                'q10': "Стандартное приветствие: 'Nice to meet you.'",
+                'q11': "Эшли спрашивает, как они знают друг друга: 'How do you know each other?'",
+                'q12': "Предлог 'from' используется, чтобы спросить о месте, откуда человек родом.",
+                'q13': "Вопрос о том, живет ли она здесь: 'Do you live here?'",
+                'q14': "Вопрос о профессии: 'What do you do, Ashley?'"
+            };
+
+            // Clean string for comparison
+            const normalizeString = (str) => {
+                if (typeof str !== 'string') return '';
+                // The new, more robust normalization
+                return str.toLowerCase().replace(/[^\w\s]/g, '').trim().replace(/\s+/g, ' ');
+            };
+
+            const checkAnswers = () => {
+                // Check Task 5A (Multiple Choice)
+                const taskAfeedback = document.getElementById('feedback-a');
+                const selectedChoices = Array.from(document.querySelectorAll('#task-a input[type="checkbox"]:checked')).map(cb => cb.id);
+                const isTaskACorrect = JSON.stringify(selectedChoices.sort()) === JSON.stringify(answers5A.sort());
+
+                if (isTaskACorrect) {
+                    taskAfeedback.textContent = '✅ Правильно!';
+                    taskAfeedback.classList.remove('incorrect');
+                    taskAfeedback.classList.add('correct');
+                } else {
+                    taskAfeedback.textContent = '❌ Неправильно.';
+                    taskAfeedback.classList.remove('correct');
+                    taskAfeedback.classList.add('incorrect');
+                    let explanationDiv = document.createElement('div');
+                    explanationDiv.classList.add('explanation');
+                    explanationDiv.textContent = explanations['task-a'];
+                    taskAfeedback.appendChild(explanationDiv);
+                }
+
+                // Check Task 5B (True/False)
+                for (const [id, correctAnswer] of Object.entries(answers5B)) {
+                    const selectedValue = document.querySelector(`input[name="${id}"]:checked`)?.value;
+                    const feedbackElement = document.getElementById(`feedback-b-${id.substring(1)}`);
+                    if (selectedValue === correctAnswer) {
+                        feedbackElement.textContent = '✅ Правильно!';
+                        feedbackElement.classList.remove('incorrect');
+                        feedbackElement.classList.add('correct');
+                    } else {
+                        feedbackElement.textContent = '❌ Неправильно.';
+                        feedbackElement.classList.remove('correct');
+                        feedbackElement.classList.add('incorrect');
+                        let explanationDiv = document.createElement('div');
+                        explanationDiv.classList.add('explanation');
+                        explanationDiv.textContent = explanations[id];
+                        feedbackElement.appendChild(explanationDiv);
+                    }
+                }
+
+                // Check Task 5C (Fill in the blanks)
+                const qKeys = Object.keys(answers5C);
+                for (let i = 0; i < qKeys.length; i++) {
+                    const id = qKeys[i];
+                    const correctAnswer = answers5C[id];
+                    const inputElement = document.getElementById(id);
+                    const userInput = inputElement.value;
+                    
+                    // Fixed logic: The feedback element ID needs to be calculated based on the question index.
+                    const feedbackId = `feedback-c-${i + 1}`;
+                    const feedbackElement = document.getElementById(feedbackId);
+                    
+                    if (normalizeString(userInput) === normalizeString(correctAnswer)) {
+                        feedbackElement.textContent = '✅ Правильно!';
+                        feedbackElement.classList.remove('incorrect');
+                        feedbackElement.classList.add('correct');
+                    } else {
+                        feedbackElement.textContent = '❌ Неправильно.';
+                        feedbackElement.classList.remove('correct');
+                        feedbackElement.classList.add('incorrect');
+                        let explanationDiv = document.createElement('div');
+                        explanationDiv.classList.add('explanation');
+                        explanationDiv.textContent = explanations[id];
+                        feedbackElement.appendChild(explanationDiv);
+                    }
+                }
+            };
+            document.getElementById('checkButton').addEventListener('click', checkAnswers);
+
+            document.getElementById('resetButton').addEventListener('click', () => {
+                // Clear all inputs
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+                document.querySelectorAll('input[type="text"]').forEach(input => input.value = '');
+                document.querySelectorAll('.feedback').forEach(feedback => feedback.textContent = '');
+            });
+
+            document.getElementById('transcriptButton').addEventListener('click', () => {
+                const scriptDiv = document.getElementById('audioScript');
+                if (scriptDiv.style.display === 'block') {
+                    scriptDiv.style.display = 'none';
+                } else {
+                    scriptDiv.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
